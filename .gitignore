@@ -1,0 +1,15 @@
+node_modules
+.env
+dist
+coverage
+.vscode
+.DS_Store
+*.log
+
+# Backend secrets
+backend/.env
+backend/node_modules
+
+# Frontend build
+frontend/dist
+frontend/node_modules

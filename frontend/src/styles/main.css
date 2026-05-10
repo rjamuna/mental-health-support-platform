@@ -1,0 +1,899 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Navbar ── */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: #020617;
+  border-bottom: 1px solid #1f2937;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.navbar-link {
+  margin-left: 1rem;
+  font-size: 0.95rem;
+}
+
+.navbar-user {
+  font-size: 0.85rem;
+  color: #6ee7b7;
+  margin-left: 1rem;
+  font-weight: 500;
+}
+
+.navbar-logout {
+  background: transparent;
+  border: 1px solid #374151;
+  color: #9ca3af;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-left: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.navbar-logout:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* ── Layout ── */
+.app-body {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 1rem;
+  background: #020617;
+  border-right: 1px solid #1f2937;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 0.5rem;
+}
+
+.sidebar a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #9ca3af;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sidebar a:hover {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.sidebar a.active {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.app-main {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+/* ── Generic page wrapper ── */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page h1,
+.page h2 {
+  margin-top: 0;
+}
+
+.muted {
+  color: #9ca3af;
+}
+
+.error {
+  color: #fecaca;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── Base button reset (keep for legacy pages) ── */
+button {
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #e5e7eb;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ── Shared named buttons ── */
+.btn-primary {
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-green {
+  background: #059669;
+}
+
+.btn-green:hover {
+  background: #047857;
+}
+
+.btn-secondary {
+  border: 1px solid #374151;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #e5e7eb;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: #6b7280;
+}
+
+.btn-danger {
+  border: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+/* ── Cards / Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: #020617;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #1f2937;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ── Forms (legacy) ── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 400px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  gap: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  background: #020617;
+  border-radius: 0.5rem;
+  border: 1px solid #1f2937;
+  padding: 0.5rem 0.65rem;
+  color: #e5e7eb;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* ── Chat ── */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 60vh;
+  max-height: 600px;
+  border-radius: 0.75rem;
+  border: 1px solid #1f2937;
+  background: #020617;
+  margin-top: 1rem;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.chat-messages.readonly {
+  height: 400px;
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid #1f2937;
+}
+
+.chat-input-row textarea {
+  flex: 1;
+}
+
+.message-row {
+  margin-bottom: 0.5rem;
+  display: flex;
+}
+
+.message-row.align-right {
+  justify-content: flex-end;
+}
+
+.message-row.align-left {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 70%;
+  border-radius: 1rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.message-bubble.user {
+  background: #3b82f6;
+  color: #e5e7eb;
+  border-bottom-right-radius: 0.1rem;
+}
+
+.message-bubble.counselor {
+  background: #111827;
+  border-bottom-left-radius: 0.1rem;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  margin-top: 0.25rem;
+  color: #9ca3af;
+}
+
+/* ── Home Page (full-screen, no navbar/sidebar) ── */
+.home-fullscreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, #0f2a1e 0%, #0f172a 60%);
+  padding: 2rem 1rem;
+}
+
+.home-inner {
+  width: 100%;
+  max-width: 900px;
+}
+
+.home-logo {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.home-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-subtitle {
+  color: #9ca3af;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.home-card {
+  background: #0d1b2a;
+  border: 1px solid #1f2937;
+  border-radius: 1.25rem;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+}
+
+.patient-card:hover {
+  border-color: #6ee7b7;
+}
+
+.doctor-card:hover {
+  border-color: #3b82f6;
+}
+
+.home-card-icon {
+  font-size: 2.5rem;
+}
+
+.home-card h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.home-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.home-card-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ── Auth Pages (full-screen, no navbar/sidebar) ── */
+.auth-fullscreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, #0d1f3c 0%, #0f172a 60%);
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  background: #0d1b2a;
+  border: 1px solid #1f2937;
+  border-radius: 1.25rem;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.auth-icon {
+  font-size: 2.5rem;
+}
+
+.auth-header h2 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.auth-header p {
+  margin: 0;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  color: #d1d5db;
+  font-weight: 500;
+}
+
+.form-group input {
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.required {
+  color: #f87171;
+}
+
+.optional {
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.auth-link {
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── Dashboard (Doctor + Patient) ── */
+.dashboard-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dashboard-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+
+.highlight {
+  color: #6ee7b7;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.dash-card {
+  background: #0d1b2a;
+  border: 1px solid #1f2937;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.dash-card:hover {
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+}
+
+.dash-card-icon {
+  font-size: 2rem;
+}
+
+.dash-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.dash-card p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+
+  .chat-container {
+    height: 70vh;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-title {
+    font-size: 1.8rem;
+  }
+
+  .auth-card {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+/* ── Page header ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.page-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+/* ── Success message ── */
+.success {
+  color: #6ee7b7;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ── Form card ── */
+.form-card {
+  background: #0d1b2a;
+  border: 1px solid #1f2937;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  max-width: 680px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.form-group select {
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  color: #e5e7eb;
+  font: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* ── Slot cards ── */
+.slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.slot-card {
+  background: #0d1b2a;
+  border: 1px solid #1f2937;
+  border-radius: 0.875rem;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  transition: border-color 0.2s;
+}
+
+.slot-card:hover {
+  border-color: #374151;
+}
+
+.slot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.slot-doctor {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.slot-spec {
+  font-size: 0.85rem;
+}
+
+.slot-date {
+  font-size: 0.9rem;
+  color: #d1d5db;
+  margin-top: 0.25rem;
+}
+
+.slot-time {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #60a5fa;
+}
+
+.slot-meta {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.slot-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* ── Status badge ── */
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #9ca3af;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ── Data table ── */
+.data-table-wrap {
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  border: 1px solid #1f2937;
+  margin-top: 1rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.data-table th {
+  background: #0d1b2a;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #9ca3af;
+  border-bottom: 1px solid #1f2937;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #111827;
+  color: #e5e7eb;
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover td {
+  background: #0f172a;
+}
+
+/* ── Small danger button (table actions) ── */
+.btn-sm-danger {
+  border: none;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-sm-danger:hover {
+  background: #dc2626;
+}
+
+/* ── Stats row ── */
+.stats-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  background: #0d1b2a;
+  border: 1px solid #1f2937;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 80px;
+}
+
+/* ── Filter tabs ── */
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  border: 1px solid #1f2937;
+  background: transparent;
+  color: #9ca3af;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-tab:hover {
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+.filter-tab.active {
+  background: #1e3a5f;
+  border-color: #3b82f6;
+  color: #93c5fd;
+}
+
+/* ── Admin card accent ── */
+.admin-card:hover {
+  border-color: #8b5cf6;
+}
+
+/* ── Home 3-column grid on wider screens ── */
+@media (min-width: 900px) {
+  .home-cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
